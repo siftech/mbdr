@@ -1,0 +1,10 @@
+# The image fetches its own weights in the Dockerfile's fetch stage.
+model/
+
+.git/
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+tests/
+docs/

@@ -1,0 +1,16 @@
+# Local development against a metal-hosted server (MPS on macOS).
+#
+#   1. Start the server on the host:  poetry run mbdr serve
+#   2. docker compose up ingest
+#
+# The embeddings service is not started at all; consumers reach the host.
+# Git-ignore this file if teammates run different setups.
+services:
+  embeddings:
+    profiles: ["never"]
+
+  ingest:
+    environment:
+      MBDR_URL: http://host.docker.internal:8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,202 @@
+[project]
+name = "mbdr"
+version = "0.6.0"
+description = "A self-contained embedding and semantic chunking service, with a streaming client and command line"
+authors = [
+    { name = "Scott Friedman" },
+]
+readme = "README.md"
+# SPDX expression and file (PEP 639). Models are separate: each carries its
+# own license, and mbdr ships none.
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+# Tested on 3.12 and 3.13. Capped below 3.14 because torch 2.8 is: see
+# "Dependency constraints" in the README. Raise both together.
+requires-python = ">=3.12,<3.14"
+# The client and the command line need exactly these two. `pip install
+# mbdr` is all a consumer needs.
+dependencies = [
+    "numpy>=2.1,<3",
+    "requests>=2.32,<3",
+]
+
+# Shown in PyPI's sidebar.
+[project.urls]
+Homepage = "https://github.com/siftech/mbdr"
+Repository = "https://github.com/siftech/mbdr"
+Issues = "https://github.com/siftech/mbdr/issues"
+Changelog = "https://github.com/siftech/mbdr/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# The server: `pip install "mbdr[server]"`, or `poetry install -E server`.
+# An extra rather than a Poetry group, because groups never reach a built
+# wheel -- a server installed from one would have no way to ask for these.
+server = [
+    # The reference implementation, used directly rather than behind a
+    # wrapper. Pinned exactly: it determines the module stack, pooling, and
+    # normalization, so a bump can silently change every vector produced.
+    # Move it only alongside a re-index and a conformance run.
+    #
+    # NOTE: infinity-emb is deliberately absent. 0.0.76/0.0.77 cap
+    # sentence-transformers at <4 because of an older pinned transformers,
+    # and consequently cannot load `gemma3_text` at all
+    # (michaelfeil/infinity#642).
+    "sentence-transformers==5.1.0",
+    # EmbeddingGemma's `gemma3_text` architecture needs >=4.56. Pinned as a
+    # floor rather than left to sentence-transformers, because an older
+    # resolution fails at *load* time with KeyError: 'gemma3_text' rather
+    # than at install time.
+    "transformers>=4.56,<5",
+    "torch>=2.8,<2.9",  # which build Poetry locks: see the torch-source group
+    # Transport only. Nothing here touches embedding semantics, so these stay
+    # loose -- over-pinning transport deps creates solver conflicts for no
+    # gain.
+    "fastapi>=0.115,<0.116",
+    "uvicorn[standard]>=0.34,<0.35",
+    "pydantic>=2.9,<3",
+]
+
+# The command line: `mbdr segment`, `mbdr abbreviations`. Also runs as
+# `python -m mbdr`. Re-run `poetry install` once to put the script on PATH.
+[project.scripts]
+mbdr = "mbdr.cli:main"
+
+[tool.poetry]
+# Declaring the package gives an editable install locally, which is what lets
+# `mbdr serve` and the tests import mbdr without PYTHONPATH, and lets
+# `python -m mbdr.conformance` work from anywhere in the repo. Everything
+# inside mbdr/ ships in the wheel, including mbdr/data/.
+packages = [{ include = "mbdr" }]
+
+# --------------------------------------------------------------------------
+# Sources
+# --------------------------------------------------------------------------
+# The default PyPI linux torch wheel bundles CUDA libraries (~2.5 GB). The
+# cpu-only index is far smaller. macOS wheels are NOT published there, and the
+# PyPI macOS wheel is the MPS-capable one, so the platforms resolve
+# differently. This affects only what Poetry locks and installs, here and in
+# the image: a built wheel just says "torch>=2.8,<2.9", and pip users choose
+# their own. Delete this source and the torch-source group below for a
+# fatter image and less configuration.
+[[tool.poetry.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+# Which torch build each platform locks: Linux from pytorch-cpu, everything
+# else from PyPI. Deliberately a group, never installed, and not a per-platform
+# split of the server extra's torch: with the split inside an extra, Poetry
+# resolves sentence-transformers' own loose torch requirement (>=1.11)
+# separately and locks the newest torch beside ours, which then installs on
+# top of it -- two torch versions in one directory, and a crash at import. As
+# a group, the split constrains the whole lock, and the extra's plain range
+# installs the right build per platform.
+#
+# Neither entry names "pypi": pytorch-cpu is explicit, so only what names it
+# comes from it. (Naming "pypi" worked in Poetry 2.1; newer releases reject
+# it.)
+[tool.poetry.group.torch-source]
+optional = true
+
+[tool.poetry.group.torch-source.dependencies]
+torch = [
+    { version = ">=2.8,<2.9", source = "pytorch-cpu", markers = "sys_platform == 'linux'" },
+    { version = ">=2.8,<2.9", markers = "sys_platform != 'linux'" },
+]
+
+# --------------------------------------------------------------------------
+# Dev / conformance
+# --------------------------------------------------------------------------
+[tool.poetry.group.dev.dependencies]
+# mbdr.conformance and the API tests import the server extra's packages --
+# install with `-E server --with dev`.
+pytest = "^8.3"
+black = ">=24.0"
+ruff = ">=0.6"
+poethepoet = ">=0.29"
+httpx = ">=0.27"  # FastAPI's TestClient, for tests/test_chunk_api.py
+
+# --------------------------------------------------------------------------
+# Tasks: one command for everything, `poetry run poe check`.
+# --------------------------------------------------------------------------
+[tool.poe.tasks]
+format = "black mbdr tests"  # rewrite formatting in place
+format-check = "black --check --diff mbdr tests"
+lint = "ruff check mbdr tests"
+lint-fix = "ruff check --fix mbdr tests"
+test = "pytest"  # fast: skips tests marked slow (see addopts below)
+test-slow = "pytest -m slow"  # needs MBDR_TEST_MODEL_PATH (and the weights)
+check = ["format-check", "lint", "test"]
+release = ["require-clean", "require-changelog", "check", "tag"]  # all, then tag
+
+[tool.poe.tasks.require-clean]
+help = "Fail unless everything is committed, so checks and tags see the same files"
+shell = """
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Uncommitted changes: commit or stash them first, so the tag matches what was checked." >&2
+  git status --short >&2
+  exit 1
+fi
+"""
+
+[tool.poe.tasks.archive]
+help = "Pack the last commit as ../<repository>.zip, for sending"
+shell = '''
+top=$(git rev-parse --show-toplevel)
+name=$(basename "$top")
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Note: uncommitted changes aren't in the archive (it holds the last commit):" >&2
+  git status --short >&2
+fi
+git -C "$top" archive --format=zip HEAD -o "$top/../$name.zip"
+echo "Wrote $(cd "$top/.." && pwd)/$name.zip"
+'''
+
+[tool.poe.tasks.require-changelog]
+help = "Fail unless CHANGELOG.md has a section for pyproject.toml's version"
+shell = '''
+version=$(poetry version -s)
+if ! grep -Eq "^## $version( |\$)" CHANGELOG.md; then
+  echo "CHANGELOG.md has no section for $version: rename \"Unreleased\" to \"$version (YYYY-MM-DD)\", with a new, empty \"Unreleased\" above it." >&2
+  exit 1
+fi
+'''
+
+[tool.poe.tasks.tag]
+help = "Tag this commit with pyproject.toml's version (v0.1.0)"
+sequence = [
+  "require-clean",
+  "require-changelog",
+  { shell = """
+version=$(poetry version -s)
+git tag -a "v$version" -m "Release $version"
+echo "Tagged v$version; publish it with: git push --follow-tags"
+""" },
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["mbdr", "tests"]  # first-party imports, for import sorting
+
+[tool.ruff.lint]
+# pycodestyle errors and warnings, pyflakes, import order, bugbear, pyupgrade.
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # line length: black's job
+
+[tool.ruff.lint.per-file-ignores]
+# Tests import after pytest.importorskip, which skips when a dependency is missing.
+"tests/*" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs the real model weights (set MBDR_TEST_MODEL_PATH)"]
+addopts = "-m 'not slow'"  # `pytest -m slow` overrides: the later -m wins
+
+[build-system]
+requires = ["poetry-core>=2.0"]  # for the [project] table
+build-backend = "poetry.core.masonry.api"

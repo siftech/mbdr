@@ -1,0 +1,118 @@
+# Abbreviations: words whose final mark doesn't end a sentence.
+#
+# One per line, as written in running text. Most end in a full stop, which is
+# implied and left off ("Dr", "e.g", "Ph.D"). An entry may instead end in "!"
+# or "?", and then applies to that mark only: "Yahoo!" holds "Yahoo! Finance"
+# together, while "Is it Yahoo? Maybe." still splits. An entry may be several
+# words ("Mamma Mia!"), matched across any whitespace; every word must match,
+# so "Mia! Come here." still splits.
+#
+# Matched case-sensitively: "No" holds "No. 5" together but lets "I said no."
+# end a sentence -- list both forms when you want both. Words are letters and
+# full stops only. Single-letter initials ("J. Smith", "U.S. officials") are
+# handled by rule and needn't be listed.
+#
+# The cost of an entry: where it really does end a sentence ("We saw Mamma
+# Mia! The cast was great."), the two sentences merge. A missed boundary only
+# merges sentences, while a false split cuts a name, so list a word when it
+# continues far more often than it ends.
+#
+# Editing this file changes the chunker's reported version (its "+abbr."
+# suffix), which invalidates cached chunks on purpose. Comments, order, and
+# duplicates don't count toward that: only the set of entries does.
+#
+# A request can add entries for one call with `extra_abbreviations`. A
+# deployment can use its own list instead of this one, by pointing
+# MBDR_ABBREVIATIONS_PATH at it; check it first with `mbdr abbreviations`.
+
+# Titles and honorifics
+Mr
+Mrs
+Ms
+Messrs
+Dr
+Prof
+Rev
+Hon
+Sr
+Jr
+St
+
+# Military and government
+Gen
+Lt
+Col
+Maj
+Capt
+Sgt
+Cpl
+Pvt
+Adm
+Gov
+Sen
+Rep
+Pres
+
+# Organizations
+Inc
+Ltd
+Co
+Corp
+Dept
+Est
+
+# References
+No
+Nos
+Vol
+vol
+Fig
+fig
+pp
+approx
+etc
+e.g
+i.e
+vs
+cf
+
+# Months
+Jan
+Feb
+Mar
+Apr
+Jun
+Jul
+Aug
+Sep
+Sept
+Oct
+Nov
+Dec
+
+# Places and measures
+Mt
+Ft
+ft
+Ave
+Blvd
+
+# German
+Nr
+Str
+bzw
+vgl
+ggf
+usw
+
+# French and Spanish
+Mme
+Mlle
+Sra
+Srta
+
+# Names whose final "!" doesn't end a sentence
+Yahoo!
+Jeopardy!
+E!
+Mamma Mia!

@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1.7
+# Consumer image: numpy + requests only. No torch, no model weights.
+#
+# Copies the whole mbdr package even though only client.py and protocol.py
+# are used. A few KB of unused source beats maintaining a file whitelist that
+# drifts. This is safe only because mbdr/__init__.py is import-light -- a
+# convenience re-export of mbdr.server there would break this image at
+# import time with a traceback pointing at mbdr.client.
+ARG PYTHON_VERSION=3.12
+# Poetry 2: pyproject.toml uses the [project] table, which 1.x can't read.
+# 2.5.2 is what wrote poetry.lock; keep the two in step.
+ARG POETRY_VERSION=2.5.2
+
+FROM python:${PYTHON_VERSION}-slim AS deps
+ARG POETRY_VERSION
+ENV PIP_NO_CACHE_DIR=1 \
+    POETRY_NO_INTERACTION=1 \
+    POETRY_VIRTUALENVS_IN_PROJECT=true
+RUN pip install --no-cache-dir "poetry==${POETRY_VERSION}"
+WORKDIR /app
+COPY pyproject.toml poetry.lock* /app/
+# --only main is the point: the consumer shares the lock file with the server
+# but installs none of its heavy dependencies.
+RUN poetry install --only main --no-root
+
+FROM python:${PYTHON_VERSION}-slim AS runtime
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app \
+    PATH="/app/.venv/bin:$PATH"
+WORKDIR /app
+COPY --from=deps /app/.venv /app/.venv
+COPY mbdr/ /app/mbdr/
+CMD ["python", "-m", "mbdr.ingest_example"]
