@@ -1,10 +1,17 @@
-# mbdr
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/siftech/mbdr/main/docs/assets/mbdr-logo-dark.png">
+    <img alt="mbdr" src="https://raw.githubusercontent.com/siftech/mbdr/main/docs/assets/mbdr-logo-light.png" width="420">
+  </picture>
+</h1>
 
-[![CI](https://github.com/siftech/mbdr/actions/workflows/ci.yml/badge.svg)](https://github.com/siftech/mbdr/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fsiftech%2Fmbdr%2Fmain%2Fpyproject.toml)](https://github.com/siftech/mbdr/blob/main/pyproject.toml)
-[![License: Apache-2.0](https://img.shields.io/github/license/siftech/mbdr)](https://github.com/siftech/mbdr/blob/main/LICENSE)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+<p align="center">
+  <a href="https://github.com/siftech/mbdr/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/siftech/mbdr/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/siftech/mbdr/blob/main/pyproject.toml"><img alt="Python" src="https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fsiftech%2Fmbdr%2Fmain%2Fpyproject.toml"></a>
+  <a href="https://github.com/siftech/mbdr/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/github/license/siftech/mbdr"></a>
+  <a href="https://github.com/psf/black"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-000000.svg"></a>
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+</p>
 
 **mbdr** (pronounced *embedder*; formerly `bedder`) is a self-contained
 embedding and chunking service. It drives `sentence-transformers`
@@ -28,6 +35,7 @@ compose.yaml              containerised
 compose.override.yaml     local: consumers reach a metal-hosted server
 docs/
   chunk-spec.md           the /chunk contract: authoritative
+  assets/                 the logo (SVG masters, README PNGs) and social card
 mbdr/
   __init__.py             deliberately import-light — see below
   protocol.py             wire format, shared by server and client

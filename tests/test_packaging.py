@@ -134,3 +134,30 @@ def test_the_image_serves_the_profile_its_weights_were_checked_against():
     assert "MBDR_MODEL_PROFILE=${MBDR_MODEL_PROFILE}" in environment
     assert "MBDR_PROFILES_PATH=/opt/profiles.json" in environment
     assert "COPY --from=fetch /opt/profiles.json /opt/profiles.json" in runtime
+
+
+# --------------------------------------------------------------------------
+# The README's header
+# --------------------------------------------------------------------------
+
+README = (PACKAGE.parent / "README.md").read_text("utf-8")
+RAW_ASSETS = "https://raw.githubusercontent.com/siftech/mbdr/main/docs/assets/"
+
+
+def test_the_readme_header_images_are_in_the_repository():
+    # The header links its images by full URL, so PyPI can show them away
+    # from the repository; each must name a file that's actually here, or
+    # the header breaks on GitHub and PyPI alike, silently.
+    import re
+
+    linked = re.findall(re.escape(RAW_ASSETS) + r"([\w.-]+)", README)
+    assert {"mbdr-logo-light.png", "mbdr-logo-dark.png"} <= set(linked)
+    for name in linked:
+        assert (PACKAGE.parent / "docs" / "assets" / name).is_file(), name
+
+
+def test_the_logo_needs_no_font():
+    # Letters are outlined, so the logo looks the same wherever it's shown.
+    for name in ("mbdr-logo-light.svg", "mbdr-logo-dark.svg", "mbdr-mark.svg"):
+        svg = (PACKAGE.parent / "docs" / "assets" / name).read_text("utf-8")
+        assert "<text" not in svg and "font-family" not in svg, name

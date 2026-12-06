@@ -7,6 +7,21 @@ All notable changes to mbdr (formerly bedder). At release, rename
 
 ## Unreleased
 
+## 0.6.2 (2026-12-06)
+
+A logo. No change to the package's code.
+
+### Added
+
+- The logo, in SIFT's colors and the geometry of SIFT's logo: a magenta band
+  narrowing to a point (text into a vector), arcs for chunk boundaries, and
+  a teal point for the embedding. In `docs/assets/`: light and dark SVGs
+  (the letters outlined, so no font is needed), the README's PNG renders, a
+  square mark for avatars, and a 1280×640 social preview card to upload in
+  the repository's settings. `docs/assets/README.md` describes each.
+- The README opens with the logo, switching between light and dark with the
+  reader's GitHub theme, above the badges, now centered.
+
 ## 0.6.1 (2026-12-06)
 
 Ready for PyPI. No change to the package's code.
