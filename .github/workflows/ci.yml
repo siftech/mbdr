@@ -1,0 +1,106 @@
+# Checks every push to main and every pull request: formatting, lint, and
+# the test suite (`poe check`, as run locally) on each supported Python, and
+# that the package builds, passes PyPI's metadata checks, and installs.
+#
+# The tests that need the real model are marked slow and stay off here, as
+# they do locally by default: CI has no weights, and doesn't download them.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request supersedes a running check.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep in step with the Dockerfile's POETRY_VERSION: 2.5.2 wrote poetry.lock.
+  POETRY_VERSION: "2.5.2"
+
+jobs:
+  check:
+    name: Check (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false  # see every version's result, not just the first failure
+      matrix:
+        python: ["3.12", "3.13"]  # pyproject.toml: >=3.12,<3.14
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Poetry
+        run: pipx install "poetry==${POETRY_VERSION}"
+
+      - uses: actions/setup-python@v7
+        id: python
+        with:
+          python-version: ${{ matrix.python }}
+          cache: poetry  # downloads, keyed on poetry.lock
+
+      - name: Check the lock matches pyproject.toml
+        run: poetry check --lock
+
+      - name: Install (locked; CPU-only torch on Linux, as the image)
+        run: |
+          poetry env use "${{ steps.python.outputs.python-path }}"
+          poetry install --extras server --with dev
+
+      - name: Format, lint, and test
+        run: poetry run poe check
+
+  package:
+    name: Build and install the package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Poetry
+        run: pipx install "poetry==${POETRY_VERSION}"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build the wheel and sdist
+        run: poetry build
+
+      - name: Check the metadata PyPI will show
+        run: pipx run twine check --strict dist/*
+
+      - name: Install the wheel alone and use it
+        # Without the server extra: what `pip install mbdr` gives a client.
+        # Run from outside the checkout, or Python imports ./mbdr instead of
+        # the installed wheel and the check proves nothing.
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m venv client
+          client/bin/pip install "$GITHUB_WORKSPACE"/dist/*.whl
+          client/bin/mbdr --help
+          client/bin/python - "$GITHUB_WORKSPACE/pyproject.toml" <<'PY'
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          import mbdr
+          import mbdr.client
+          import mbdr.local
+
+          installed = Path(mbdr.__file__).resolve()
+          assert "site-packages" in installed.parts, f"imported {installed}"
+          declared = tomllib.load(open(sys.argv[1], "rb"))["project"]["version"]
+          assert mbdr.__version__ == declared, (mbdr.__version__, declared)
+          print(f"mbdr {mbdr.__version__} installs and imports from {installed.parent}")
+          PY
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 14

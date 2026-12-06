@@ -1,0 +1,13 @@
+# Keeps the actions CI uses up to date: a pull request when one has a new
+# release, which CI then checks like any other. Python dependencies are left
+# to poetry.lock and deliberate updates (see "Dependency constraints" in the
+# README): torch and sentence-transformers bumps can change every vector.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]  # one pull request for all of them

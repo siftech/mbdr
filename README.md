@@ -1,5 +1,11 @@
 # mbdr
 
+[![CI](https://github.com/siftech/mbdr/actions/workflows/ci.yml/badge.svg)](https://github.com/siftech/mbdr/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fsiftech%2Fmbdr%2Fmain%2Fpyproject.toml)](https://github.com/siftech/mbdr/blob/main/pyproject.toml)
+[![License: Apache-2.0](https://img.shields.io/github/license/siftech/mbdr)](https://github.com/siftech/mbdr/blob/main/LICENSE)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
 **mbdr** (pronounced *embedder*; formerly `bedder`) is a self-contained
 embedding and chunking service. It drives `sentence-transformers`
 directly, behind a framed binary streaming transport for embeddings (`/embed`)
@@ -679,10 +685,23 @@ tests/
   test_chunk_api.py       /chunk against a fake model
   test_chunk_model.py     the slow tests, against real weights
   test_cli.py             the command line
+  test_download.py        mbdr download, against stand-in Hugging Face libraries
+  test_local.py           mbdr.local.Server and mbdr serve, with real processes
+  standin/                a stand-in uvicorn for test_local.py: no model or torch
+  test_settings.py        the MBDR_* settings and their old names
+  test_conformance.py     the conformance script's checks
+  test_packaging.py       what the wheel and the image depend on
 ```
 
+**CI** (`.github/workflows/ci.yml`) runs `poe check` on Python 3.12 and 3.13
+for every push to `main` and every pull request, from the locked
+dependencies. It also builds the package, checks the metadata PyPI will
+show, and installs the wheel without the server extra, as a client would.
+The slow tests don't run there: CI has no weights. Dependabot proposes
+updates to the actions it uses, monthly.
+
 **Releasing:** in `CHANGELOG.md`, rename "Unreleased" to the version and date
-(`## 0.4.0 (YYYY-MM-DD)`), add a new empty "Unreleased" above it, and bump
+(`## 0.7.0 (YYYY-MM-DD)`), add a new empty "Unreleased" above it, and bump
 `pyproject.toml` to match. Then `poe release` checks the tree is committed,
 the changelog has the section, and `poe check` passes, and tags the commit;
 `git push --follow-tags` publishes it.

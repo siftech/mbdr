@@ -7,6 +7,15 @@ All notable changes to mbdr (formerly bedder). At release, rename
 
 ## Unreleased
 
+### Added
+
+- CI on GitHub Actions: `poe check` on Python 3.12 and 3.13 for every push
+  to `main` and every pull request, plus a job that builds the package,
+  checks its PyPI metadata (`twine check --strict`), and installs the wheel
+  without the server extra. Dependabot keeps the actions current.
+- README badges: CI status, supported Python versions, license, and code
+  style. The test list under "Development" covers every test file.
+
 ## 0.6.0 (2026-12-04)
 
 Ready to publish. The chunker is unchanged: its version stays
