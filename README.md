@@ -18,6 +18,10 @@ Model weights are baked into the image; the runtime never reaches the network.
 pyproject.toml            deps: the client's, the `server` extra, the dev group
 CHANGELOG.md              every release; "Unreleased" at the top
 SECURITY.md               reporting vulnerabilities; running the server safely
+CONTRIBUTING.md           issues welcome; pull requests not accepted for now
+LICENSE, NOTICE           Apache-2.0, and SIFT's copyright notice
+tools/check_dist.py       checks a build's wheel before it's published
+.github/                  CI, publishing to PyPI, Dependabot, the issue page
 Dockerfile                server image: deps, fetch weights, runtime
 Dockerfile.ingest         consumer image: numpy + requests, no torch
 compose.yaml              containerised
@@ -691,12 +695,15 @@ tests/
   test_settings.py        the MBDR_* settings and their old names
   test_conformance.py     the conformance script's checks
   test_packaging.py       what the wheel and the image depend on
+  test_check_dist.py      tools/check_dist.py, against wheels made in the test
 ```
 
 **CI** (`.github/workflows/ci.yml`) runs `poe check` on Python 3.12 and 3.13
 for every push to `main` and every pull request, from the locked
-dependencies. It also builds the package, checks the metadata PyPI will
-show, and installs the wheel without the server extra, as a client would.
+dependencies. It also builds the package, checks the wheel holds what mbdr
+needs and no model weights (`tools/check_dist.py`), checks the metadata PyPI
+will show, and installs the wheel without the server extra, as a client
+would.
 The slow tests don't run there: CI has no weights. Dependabot proposes
 updates to the actions it uses, monthly.
 
@@ -704,7 +711,16 @@ updates to the actions it uses, monthly.
 (`## 0.7.0 (YYYY-MM-DD)`), add a new empty "Unreleased" above it, and bump
 `pyproject.toml` to match. Then `poe release` checks the tree is committed,
 the changelog has the section, and `poe check` passes, and tags the commit;
-`git push --follow-tags` publishes it.
+`git push --follow-tags` publishes it. The tag runs
+`.github/workflows/publish.yml`, which builds, checks the version matches the
+tag, checks the wheel and its metadata, and uploads to PyPI by trusted
+publishing: no token is stored anywhere. Until PyPI is set up for mbdr (a
+pending publisher: owner `siftech`, repository `mbdr`, workflow
+`publish.yml`, environment `pypi`), push with `git push origin main`, without
+the tags.
+
+**Contributing:** issues are welcome; pull requests aren't accepted for now.
+See [CONTRIBUTING.md](https://github.com/siftech/mbdr/blob/main/CONTRIBUTING.md).
 
 ## Versioning
 
@@ -845,7 +861,9 @@ Three things to know:
 
 ## License
 
-mbdr is licensed under the [Apache License 2.0](https://github.com/siftech/mbdr/blob/main/LICENSE).
+mbdr is licensed under the [Apache License 2.0](https://github.com/siftech/mbdr/blob/main/LICENSE),
+copyright Smart Information Flow Technologies, LLC (see
+[NOTICE](https://github.com/siftech/mbdr/blob/main/NOTICE)).
 
 That covers mbdr's code and data files, not the models it runs. mbdr ships
 no model weights: you download a model yourself, under that model's own

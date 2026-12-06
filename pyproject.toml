@@ -1,15 +1,41 @@
 [project]
 name = "mbdr"
-version = "0.6.0"
+version = "0.6.1"
 description = "A self-contained embedding and semantic chunking service, with a streaming client and command line"
 authors = [
     { name = "Scott Friedman" },
 ]
 readme = "README.md"
-# SPDX expression and file (PEP 639). Models are separate: each carries its
-# own license, and mbdr ships none.
+# SPDX expression and files (PEP 639), in the wheel's dist-info/licenses.
+# Models are separate: each carries its own license, and mbdr ships none.
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
+keywords = [
+    "embeddings",
+    "sentence-transformers",
+    "semantic chunking",
+    "chunking",
+    "EmbeddingGemma",
+    "retrieval",
+    "RAG",
+    "FastAPI",
+]
+# No license classifier: PEP 639's license expression replaces it. macOS and
+# Linux only, because those are what mbdr is tested on; mbdr.local.Server
+# relies on POSIX process groups and signals.
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
 # Tested on 3.12 and 3.13. Capped below 3.14 because torch 2.8 is: see
 # "Dependency constraints" in the README. Raise both together.
 requires-python = ">=3.12,<3.14"
@@ -24,6 +50,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/siftech/mbdr"
 Repository = "https://github.com/siftech/mbdr"
+Documentation = "https://github.com/siftech/mbdr#readme"
 Issues = "https://github.com/siftech/mbdr/issues"
 Changelog = "https://github.com/siftech/mbdr/blob/main/CHANGELOG.md"
 
@@ -120,10 +147,10 @@ httpx = ">=0.27"  # FastAPI's TestClient, for tests/test_chunk_api.py
 # Tasks: one command for everything, `poetry run poe check`.
 # --------------------------------------------------------------------------
 [tool.poe.tasks]
-format = "black mbdr tests"  # rewrite formatting in place
-format-check = "black --check --diff mbdr tests"
-lint = "ruff check mbdr tests"
-lint-fix = "ruff check --fix mbdr tests"
+format = "black mbdr tests tools"  # rewrite formatting in place
+format-check = "black --check --diff mbdr tests tools"
+lint = "ruff check mbdr tests tools"
+lint-fix = "ruff check --fix mbdr tests tools"
 test = "pytest"  # fast: skips tests marked slow (see addopts below)
 test-slow = "pytest -m slow"  # needs MBDR_TEST_MODEL_PATH (and the weights)
 check = ["format-check", "lint", "test"]

@@ -71,6 +71,9 @@ jobs:
       - name: Build the wheel and sdist
         run: poetry build
 
+      - name: The wheel holds what mbdr needs, and no weights
+        run: python tools/check_dist.py dist
+
       - name: Check the metadata PyPI will show
         run: pipx run twine check --strict dist/*
 

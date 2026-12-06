@@ -1,0 +1,5 @@
+mbdr
+Copyright 2026 Smart Information Flow Technologies, LLC
+
+mbdr includes no model weights. Models it serves, such as EmbeddingGemma,
+are obtained separately and carry their own licenses.

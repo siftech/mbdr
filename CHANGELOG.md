@@ -7,8 +7,27 @@ All notable changes to mbdr (formerly bedder). At release, rename
 
 ## Unreleased
 
+## 0.6.1 (2026-12-06)
+
+Ready for PyPI. No change to the package's code.
+
 ### Added
 
+- Publishing to PyPI: `.github/workflows/publish.yml` runs on a version tag,
+  checks the tag names `pyproject.toml`'s version, builds, checks the wheel
+  and its metadata, and uploads by trusted publishing, so no token is stored
+  anywhere. The upload runs in a `pypi` environment, which can require a
+  reviewer.
+- `tools/check_dist.py`: checks a build has one wheel and one source archive,
+  that the wheel holds what mbdr needs at run time (the profiles, the
+  abbreviation list, the `mbdr` command, LICENSE and NOTICE), and that it
+  holds no tests, caches, or model weights: by name, and by size, since
+  weights are hundreds of megabytes. Run by the publish workflow and by CI.
+- `NOTICE` (copyright Smart Information Flow Technologies, LLC), shipped in
+  the wheel beside `LICENSE`. `CONTRIBUTING.md`: issues welcome, pull
+  requests not accepted for now. GitHub's new-issue page links to private
+  vulnerability reporting.
+- Package metadata for PyPI: keywords, classifiers, and a documentation link.
 - CI on GitHub Actions: `poe check` on Python 3.12 and 3.13 for every push
   to `main` and every pull request, plus a job that builds the package,
   checks its PyPI metadata (`twine check --strict`), and installs the wheel
