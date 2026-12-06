@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "embeddinggemma-300m": {
+      "model_id": "google/embeddinggemma-300m",
+      "revision": "57c266a740f537b4dc058e1b0cda161fd15afa75",
+      "modules": ["Transformer", "Pooling", "Dense", "Dense", "Normalize"],
+      "dim": 768,
+      "compute_dtype": "bfloat16",
+      "max_tokens": 2048,
+      "normalize": true,
+      "document": {
+        "prompt": "title: none | text: ",
+        "note": "PERMANENT. Baked into every vector in the index; changing it requires re-embedding the corpus. The literal string 'none' is the trained filler for a missing title, not an absence of one. Substitute a real title only if every chunk will have a consistent one, forever."
+      },
+      "default_query_task": "fact_checking",
+      "query_tasks": {
+        "fact_checking": {
+          "prompt": "task: fact checking | query: ",
+          "trained": true,
+          "note": "Trained to retrieve evidence supporting OR refuting a statement. This is the claim-retrieval task: bidirectional by design. Do not expect it to separate agreement from disagreement -- that is the cross-encoder's job."
+        },
+        "search_result": {
+          "prompt": "task: search result | query: ",
+          "trained": true,
+          "note": "The model's default. Useful as a baseline to measure fact_checking against."
+        },
+        "question_answering": {
+          "prompt": "task: question answering | query: ",
+          "trained": true,
+          "note": "For interrogative queries, not propositions."
+        },
+        "classification": {
+          "prompt": "task: classification | query: ",
+          "trained": true
+        },
+        "clustering": {
+          "prompt": "task: clustering | query: ",
+          "trained": true
+        },
+        "sentence_similarity": {
+          "prompt": "task: sentence similarity | query: ",
+          "trained": true,
+          "note": "Explicitly NOT intended for retrieval, per the model card."
+        },
+        "summarization": {
+          "prompt": "task: summarization | query: ",
+          "trained": true,
+          "note": "MTEB task."
+        },
+        "code_retrieval": {
+          "prompt": "task: code retrieval | query: ",
+          "trained": true,
+          "note": "Natural-language query against code blocks. Code blocks themselves are embedded with the document prompt."
+        },
+        "claim_stance_experimental": {
+          "prompt": "task: claim stance | query: ",
+          "trained": false,
+          "note": "OFF-DISTRIBUTION. 'claim stance' is not in the model's trained task vocabulary; this is a slot for A/B testing invented prompts against fact_checking with the recall@k harness. Expect it to lose. Retrieving agreeing vs disagreeing documents separately is not achievable by prompt -- vary the query TEXT (negation, HyDE pseudo-passages) and union the results instead."
+        }
+      }
+    },
+
+    "multilingual-e5-large": {
+      "model_id": "intfloat/multilingual-e5-large",
+      "dim": 1024,
+      "compute_dtype": "float32",
+      "max_tokens": 512,
+      "normalize": true,
+      "document": {
+        "prompt": "passage: ",
+        "note": "PERMANENT, as above."
+      },
+      "default_query_task": "search_result",
+      "query_tasks": {
+        "search_result": {
+          "prompt": "query: ",
+          "trained": true,
+          "note": "E5 has no task vocabulary -- just a simple asymmetric query/passage split. Kept as a worked example of the swap path."
+        },
+        "sentence_similarity": {
+          "prompt": "query: ",
+          "trained": true,
+          "note": "E5's model card prescribes the query prefix on both sides for symmetric tasks. /chunk embeds sentences with this task, so a profile without it can't chunk."
+        }
+      }
+    }
+  }
+}

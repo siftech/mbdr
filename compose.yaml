@@ -1,0 +1,38 @@
+services:
+  embeddings:
+    build:
+      context: .
+      secrets:
+        - hf_token
+      args:
+        # The image's profile is chosen here, at build, because its weights
+        # are downloaded and checked for it then. Not in `environment`: a
+        # different profile at runtime wouldn't match the weights.
+        MBDR_MODEL_PROFILE: embeddinggemma-300m
+    image: mbdr:local
+    environment:
+      MBDR_DEVICE: cpu          # "cuda" where a GPU is present
+      MBDR_FRAME_ROWS: "256"
+      MBDR_ENCODE_BATCH: "32"
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      start_period: 90s
+      retries: 6
+
+  ingest:
+    build:
+      context: .
+      dockerfile: Dockerfile.ingest
+    depends_on:
+      embeddings:
+        condition: service_healthy
+    environment:
+      MBDR_URL: http://embeddings:8080
+
+secrets:
+  hf_token:
+    environment: HF_TOKEN

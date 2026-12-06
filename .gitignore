@@ -1,0 +1,12 @@
+# Model weights: large, and gated. mbdr download saves them here.
+/model/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
