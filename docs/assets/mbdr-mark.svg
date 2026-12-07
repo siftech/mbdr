@@ -1,15 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
   <title id="title">mbdr</title>
-  <defs>
-    <linearGradient id="band" x1="14" y1="0" x2="102" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#a337af"/>
-      <stop offset="1" stop-color="#47174b"/>
-    </linearGradient>
-  </defs>
   <rect x="0.5" y="0.5" width="127" height="127" rx="30" fill="#ffffff" stroke="#e4ecec"/>
-  <path d="M32,44 H48 L102,64 L48,84 H32 A20,20 0 0 1 32,44 Z" fill="url(#band)"/>
-  <circle cx="58.0" cy="64" r="3.20" fill="#ec68f8"/>
-  <circle cx="70.0" cy="64" r="2.40" fill="#ec68f8"/>
-  <circle cx="82.0" cy="64" r="1.60" fill="#ec68f8"/>
-  <circle cx="114" cy="64" r="6" fill="#46a0a0"/>
+  <g transform="translate(12.00 35.25) scale(0.9583)">
+  <rect x="0.00" y="0.00" width="15.33" height="10.95" rx="5.47" fill="#a000aa"/>
+  <rect x="20.73" y="0.00" width="19.71" height="10.95" rx="5.47" fill="#e3b1ec"/>
+  <rect x="0.00" y="16.35" width="26.28" height="10.95" rx="5.47" fill="#5e1065"/>
+  <rect x="31.68" y="16.35" width="8.76" height="10.95" rx="5.47" fill="#c864d7"/>
+  <rect x="8.76" y="32.70" width="10.95" height="10.95" rx="5.47" fill="#c864d7"/>
+  <rect x="25.11" y="32.70" width="15.33" height="10.95" rx="5.47" fill="#a000aa"/>
+  <rect x="4.38" y="49.05" width="19.71" height="10.95" rx="5.47" fill="#e3b1ec"/>
+  <rect x="29.49" y="49.05" width="10.95" height="10.95" rx="5.47" fill="#5e1065"/>
+  <rect x="50.16" y="-3.24" width="5" height="66.48" rx="2.50" fill="#123436"/>
+  <rect x="64.88" y="0.00" width="10.95" height="10.95" rx="2.35" fill="#1f5e5f"/>
+  <rect x="81.23" y="0.00" width="10.95" height="10.95" rx="2.35" fill="#6db8b8"/>
+  <rect x="97.58" y="0.00" width="10.95" height="10.95" rx="2.35" fill="#a9d8d8"/>
+  <rect x="64.88" y="16.35" width="10.95" height="10.95" rx="2.35" fill="#1f5e5f"/>
+  <rect x="81.23" y="16.35" width="10.95" height="10.95" rx="2.35" fill="#6db8b8"/>
+  <rect x="97.58" y="16.35" width="10.95" height="10.95" rx="2.35" fill="#a9d8d8"/>
+  <rect x="64.88" y="32.70" width="10.95" height="10.95" rx="2.35" fill="#1f5e5f"/>
+  <rect x="81.23" y="32.70" width="10.95" height="10.95" rx="2.35" fill="#6db8b8"/>
+  <rect x="97.58" y="32.70" width="10.95" height="10.95" rx="2.35" fill="#a9d8d8"/>
+  <rect x="64.88" y="49.05" width="10.95" height="10.95" rx="2.35" fill="#1f5e5f"/>
+  <rect x="81.23" y="49.05" width="10.95" height="10.95" rx="2.35" fill="#6db8b8"/>
+  <rect x="97.58" y="49.05" width="10.95" height="10.95" rx="2.35" fill="#a9d8d8"/>
+  </g>
 </svg>
