@@ -1,19 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
   <title id="title">mbdr</title>
   <defs>
-    <linearGradient id="band" x1="14" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#b12bb5"/>
-      <stop offset="0.35" stop-color="#b12bb5"/>
-      <stop offset="1" stop-color="#3a2d3c"/>
+    <linearGradient id="band" x1="14" y1="0" x2="102" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a337af"/>
+      <stop offset="1" stop-color="#47174b"/>
     </linearGradient>
-    <clipPath id="inside-band"><path d="M22,46 H48 L108,62.8 Q111,64 108,65.2 L48,82 H22 Q14,82 14,74 V54 Q14,46 22,46 Z"/></clipPath>
   </defs>
   <rect x="0.5" y="0.5" width="127" height="127" rx="30" fill="#ffffff" stroke="#e4ecec"/>
-  <path d="M22,46 H48 L108,62.8 Q111,64 108,65.2 L48,82 H22 Q14,82 14,74 V54 Q14,46 22,46 Z" fill="url(#band)"/>
-  <g fill="none" stroke="#e402e5" stroke-linecap="round" clip-path="url(#inside-band)">
-    <path d="M60,49.8 Q68,64 60,78.2" stroke-width="2.6"/>
-    <path d="M78,54.6 Q83,64 78,73.4" stroke-width="2"/>
-    <path d="M93,59 Q96,64 93,69" stroke-width="1.5"/>
-  </g>
-  <circle cx="117" cy="64" r="5" fill="#46a0a0"/>
+  <path d="M32,44 H48 L102,64 L48,84 H32 A20,20 0 0 1 32,44 Z" fill="url(#band)"/>
+  <circle cx="58.0" cy="64" r="3.20" fill="#ec68f8"/>
+  <circle cx="70.0" cy="64" r="2.40" fill="#ec68f8"/>
+  <circle cx="82.0" cy="64" r="1.60" fill="#ec68f8"/>
+  <circle cx="114" cy="64" r="6" fill="#46a0a0"/>
 </svg>

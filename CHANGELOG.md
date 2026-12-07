@@ -7,6 +7,20 @@ All notable changes to mbdr (formerly bedder). At release, rename
 
 ## Unreleased
 
+## 0.6.3 (2026-12-07)
+
+The logo, redrawn after SIFT's new logo. No change to the package's code.
+
+### Changed
+
+- The logo follows SIFT's new logo: "mbdr" upright in Montserrat Bold on the
+  band's rounded end, and dots shrinking toward the tip (the chunks) in
+  place of the arcs, with the teal dot past the tip (the embedding) as
+  before. The band's colors are the new logo's. The square mark, the
+  README's header images, and the social preview card are redrawn to match,
+  under the same file names, so the README is unchanged. Upload the new
+  social preview card in the repository's settings.
+
 ## 0.6.2 (2026-12-06)
 
 A logo. No change to the package's code.
