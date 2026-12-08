@@ -7,8 +7,7 @@
 | `mbdr-mark.svg`, `mbdr-mark.png` | The square mark, for avatars and favicons (the PNG is 512 px). |
 | `mbdr-social-preview.png` | GitHub's social preview card, 1280×640. Not used from here: upload it under the repository's Settings → General → Social preview. |
 
-The design is in the style of its siblings (remmi, sifti, psymon): a
-picture of what the tool does beside a plain word. A paragraph of rounded
+The design is a picture of what the tool does, beside a plain word. A paragraph of rounded
 chunks in four purples (`#5e1065`, `#a000aa`, `#c864d7`, `#e3b1ec`), set
 flush right against a bar (the model), then a grid of teal cells shading
 dark to light (`#1f5e5f`, `#3a8b8b`, `#6db8b8`, `#a9d8d8`): text in,

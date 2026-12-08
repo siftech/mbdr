@@ -7,15 +7,23 @@ All notable changes to mbdr (formerly bedder). At release, rename
 
 ## Unreleased
 
-## 0.6.4 (2026-12-07)
+## 0.6.5 (2026-12-07)
 
-A new logo, in the style of SIFT's other tools. No change to the package's
-code.
+Wording only. No change to the package's code.
 
 ### Changed
 
-- The logo is redrawn to match remmi, sifti, and psymon: a picture beside a
-  plain "mbdr", now in Montserrat SemiBold. The picture is a paragraph of
+- The changelog and `docs/assets/README.md` describe mbdr's logo on its
+  own terms, without naming other projects.
+
+## 0.6.4 (2026-12-07)
+
+A new logo. No change to the package's code.
+
+### Changed
+
+- The logo is redrawn as a picture beside a plain "mbdr", now in
+  Montserrat SemiBold. The picture is a paragraph of
   rounded chunks in shades of purple, set flush right against a bar (the
   model), then a grid of teal cells shading dark to light (the vector).
   The square mark, the README's header images, and the social preview card
