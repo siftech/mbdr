@@ -1,6 +1,6 @@
 [project]
 name = "mbdr"
-version = "0.6.5"
+version = "0.6.6"
 description = "A self-contained embedding and semantic chunking service, with a streaming client and command line"
 authors = [
     { name = "Scott Friedman" },

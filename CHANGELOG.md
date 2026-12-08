@@ -7,6 +7,19 @@ All notable changes to mbdr (formerly bedder). At release, rename
 
 ## Unreleased
 
+## 0.6.6 (2026-12-08)
+
+mbdr is on PyPI, since 0.6.5. No change to the package's code.
+
+### Changed
+
+- The README's badges show the version on PyPI, and the supported Python
+  versions as PyPI lists them (from the classifiers), in place of the
+  badge that read `pyproject.toml` from GitHub.
+- The README and `publish.yml` describe releasing now that PyPI is set
+  up: push only the new version's tag. "From a wheel" is now "From PyPI",
+  and the versioning section no longer quotes an old version number.
+
 ## 0.6.5 (2026-12-07)
 
 Wording only. No change to the package's code.

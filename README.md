@@ -7,7 +7,8 @@
 
 <p align="center">
   <a href="https://github.com/siftech/mbdr/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/siftech/mbdr/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/siftech/mbdr/blob/main/pyproject.toml"><img alt="Python" src="https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fsiftech%2Fmbdr%2Fmain%2Fpyproject.toml"></a>
+  <a href="https://pypi.org/project/mbdr/"><img alt="PyPI" src="https://img.shields.io/pypi/v/mbdr"></a>
+  <a href="https://pypi.org/project/mbdr/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/mbdr"></a>
   <a href="https://github.com/siftech/mbdr/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/github/license/siftech/mbdr"></a>
   <a href="https://github.com/psf/black"><img alt="Code style: black" src="https://img.shields.io/badge/code%20style-black-000000.svg"></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
@@ -143,7 +144,7 @@ Commit `poetry.lock`.
 Then `docker compose up ingest` — the override file drops the containerised
 server and points consumers at `host.docker.internal`.
 
-**From a wheel**, without a checkout:
+**From PyPI**, without a checkout:
 
 ```bash
 pip install mbdr               # the client and the command line: numpy + requests
@@ -719,13 +720,12 @@ updates to the actions it uses, monthly.
 (`## 0.7.0 (YYYY-MM-DD)`), add a new empty "Unreleased" above it, and bump
 `pyproject.toml` to match. Then `poe release` checks the tree is committed,
 the changelog has the section, and `poe check` passes, and tags the commit;
-`git push --follow-tags` publishes it. The tag runs
+`git push origin v<version>` publishes it. Push only that tag, never
+`--tags` or `--follow-tags`: every `v*` tag pushed publishes its version. The tag runs
 `.github/workflows/publish.yml`, which builds, checks the version matches the
 tag, checks the wheel and its metadata, and uploads to PyPI by trusted
-publishing: no token is stored anywhere. Until PyPI is set up for mbdr (a
-pending publisher: owner `siftech`, repository `mbdr`, workflow
-`publish.yml`, environment `pypi`), push with `git push origin main`, without
-the tags.
+publishing: no token is stored anywhere. PyPI trusts this repository's
+`publish.yml` in its `pypi` environment.
 
 **Contributing:** issues are welcome; pull requests aren't accepted for now.
 See [CONTRIBUTING.md](https://github.com/siftech/mbdr/blob/main/CONTRIBUTING.md).
@@ -734,7 +734,7 @@ See [CONTRIBUTING.md](https://github.com/siftech/mbdr/blob/main/CONTRIBUTING.md)
 
 Two versions, changing for different reasons:
 
-- **The package version** (`pyproject.toml`, 0.3.0) changes with every
+- **The package version** (`pyproject.toml`) changes with every
   release, by the routine above.
 - **The chunker version** (`CHUNKER_VERSION` in `mbdr/chunker.py`) changes
   whenever any chunking rule does — sentence splitting, quotation handling,

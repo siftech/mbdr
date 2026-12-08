@@ -1,13 +1,12 @@
 # Publish to PyPI when a version tag (v0.6.1) is pushed, as `poe release`
 # makes them. PyPI's trusted publishing: PyPI trusts this workflow, in this
 # repository, in the "pypi" environment, so no token is stored anywhere.
-# Set up once on PyPI (the project's Publishing settings, or "pending
-# publishers" before its first release): owner siftech, repository mbdr,
-# workflow publish.yml, environment pypi.
+# PyPI's side (the project's Publishing settings): owner siftech,
+# repository mbdr, workflow publish.yml, environment pypi. Renaming this
+# file or the environment breaks publishing until PyPI's side matches.
 #
-# Until that's set up, push main without its tags (`git push origin main`,
-# not --follow-tags): a tag pushed earlier runs this workflow, which then
-# fails at the upload. If that happens, re-run it once PyPI is ready.
+# Push only the tag being released (`git push origin v0.6.6`), never
+# --tags or --follow-tags: every v* tag pushed publishes its version.
 name: Publish
 
 on:
